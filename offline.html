@@ -1,0 +1,9 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Lernzentrale – offline</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;font-family:"Segoe UI",system-ui,sans-serif;background:#f2f2f7;color:#1c1c1e}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}.card{background:#1c1c1e!important}}
+.card{background:#fff;border-radius:24px;padding:36px 32px;text-align:center;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.ic{width:72px;height:72px;margin:0 auto 14px;border-radius:20px;background:linear-gradient(145deg,#4f97ff,#0a5ae0);display:grid;place-items:center;color:#fff;font:italic 600 36px Georgia,serif}
+h1{font-size:22px;margin:0 0 8px}p{color:#6e6e73;margin:0 0 20px;line-height:1.45}
+button{border:0;border-radius:14px;background:#007aff;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:12px 26px;cursor:pointer}</style></head>
+<body><div class="card"><div class="ic">Lz</div><h1>Keine Verbindung</h1><p>Die Lernzentrale braucht Internet. Prüfe dein WLAN und versuch es noch einmal.</p><button onclick="window.lzApp?lzApp.retry():location.reload()">Nochmal versuchen</button></div>
+<script>setInterval(()=>{if(navigator.onLine&&window.lzApp)lzApp.retry()},15000)</script></body></html>

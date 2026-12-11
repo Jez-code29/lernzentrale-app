@@ -1,0 +1,42 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Lernzentrale</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-app-region:drag;cursor:default}
+body{background:radial-gradient(120% 140% at 0% 0%,#1d4ed8 0%,#0b1020 55%),#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 9s ease-in-out infinite}
+.b1{width:260px;height:260px;background:#3b82f6;top:-80px;right:-60px}
+.b2{width:200px;height:200px;background:#a855f7;bottom:-70px;left:-50px;animation-delay:-3s}
+.b3{width:140px;height:140px;background:#22c55e;bottom:30px;right:60px;opacity:.28;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-14px) scale(1.08)}}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%)}
+.logo{position:relative;width:104px;height:104px;border-radius:28px;background:linear-gradient(145deg,#4f97ff,#0a5ae0);display:grid;place-items:center;box-shadow:0 18px 40px rgba(10,90,224,.55),inset 0 1px 0 rgba(255,255,255,.35);animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.logo span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:54px;font-weight:600;letter-spacing:-1px;transform:translateY(-2px)}
+.logo::after{content:"";position:absolute;inset:-8px;border-radius:34px;border:2px solid rgba(147,197,253,.5);animation:ring 2.2s ease-out infinite}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+h1{position:relative;margin-top:22px;font-size:34px;font-weight:700;letter-spacing:-.5px;animation:up .8s .15s both}
+.tip{position:relative;margin-top:8px;height:20px;font-size:14.5px;color:#bfd2ff;animation:up .8s .3s both;transition:opacity .35s}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.bar{position:relative;margin-top:26px;width:240px;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;animation:up .8s .45s both}
+.bar i{position:absolute;top:0;bottom:0;width:40%;border-radius:99px;background:linear-gradient(90deg,#60a5fa,#a78bfa,#34d399);animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{left:-40%}100%{left:100%}}
+.st{position:relative;margin-top:12px;font-size:12.5px;color:#93a4c8;height:16px}
+.ver{position:absolute;left:18px;bottom:14px;font-size:11.5px;color:rgba(255,255,255,.45)}
+.chips{position:absolute;right:16px;bottom:12px;display:flex;gap:6px}
+.chips b{width:9px;height:9px;border-radius:50%;opacity:.85}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="dots"></div>
+<div class="logo"><span>Lz</span></div>
+<h1>Lernzentrale</h1>
+<div class="tip" id="tip">Deine Fächer werden geladen …</div>
+<div class="bar"><i></i></div>
+<div class="st" id="st">Verbinde mit der Lernzentrale …</div>
+<div class="ver" id="ver"></div>
+<div class="chips"><b style="background:#16a34a"></b><b style="background:#facc15"></b><b style="background:#2563eb"></b><b style="background:#f97316"></b><b style="background:#a855f7"></b></div>
+<script>
+const v=new URLSearchParams(location.search).get('v');document.getElementById('ver').textContent=v?'Version '+v:'';
+const T=['Deine Fächer werden geladen …','Tipp: Jeden Tag 15 Minuten bringt mehr als 2 Stunden am Stück.','Tipp: Rechenweg immer aufschreiben, dafür gibt es Punkte.','Tipp: Mit Münzen kannst du deinen Avatar einkleiden.','Tipp: Fehler nachrechnen bringt am meisten.'];
+let k=0;const tip=document.getElementById('tip');setInterval(()=>{tip.style.opacity=0;setTimeout(()=>{k=(k+1)%T.length;tip.textContent=T[k];tip.style.opacity=1},350)},2200);
+if(window.splash)window.splash.onMsg(m=>{if(m)document.getElementById('st').textContent=m});
+</script></body></html>

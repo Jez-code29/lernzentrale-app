@@ -1,0 +1,41 @@
+{
+  "name": "lernzentrale",
+  "productName": "Lernzentrale",
+  "version": "1.0.0",
+  "description": "Lernzentrale als Desktop-App",
+  "main": "main.js",
+  "author": "Jesper",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "de.jesper.lernzentrale",
+    "productName": "Lernzentrale",
+    "copyright": "Lernzentrale",
+    "directories": { "output": "dist", "buildResources": "." },
+    "files": ["main.js", "preload.js", "splash-preload.js", "splash.html", "offline.html", "icon.ico", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.ico" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lernzentrale",
+      "artifactName": "Lernzentrale-Setup.${ext}",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [{ "provider": "github", "owner": "Jez-code29", "repo": "lernzentrale-app", "releaseType": "release" }]
+  }
+}

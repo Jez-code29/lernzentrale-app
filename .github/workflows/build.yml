@@ -1,0 +1,28 @@
+name: App bauen und veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths: ['package.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx electron-builder --win --publish never
+      - name: Release hochladen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          ls dist
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --title "Lernzentrale $V" --notes "Lernzentrale Version $V"
+          gh release upload "v$V" dist/Lernzentrale-Setup.exe dist/Lernzentrale-Setup.exe.blockmap dist/latest.yml --clobber
+          gh release edit "v$V" --latest
